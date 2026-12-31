@@ -7,16 +7,38 @@ import { $, bigTick, demoBar, drawBoard, el, explain, inNkjv, label, loadChapter
 const phone = store(demo ? 'have-you-read-demo-phone' : 'have-you-read-phone');
 const remember = changes => phone.write({ ...phone.read(), ...changes });
 const page = $('page');
-let today, verses, loadedAt, news, busy = false, stuck = false;
+let today, verses, loadedAt, news, busy = false;
 
 function show(...content) {
   const first = page.hasAttribute('aria-busy');
+  message = undefined;
   page.replaceChildren(...content.filter(Boolean));
   page.removeAttribute('aria-busy');
   if (first) return;
   scrollTo(0, 0);
   page.querySelector('h2')?.focus({ preventScroll: true });
 }
+
+// With no connection, try again every few seconds, because a phone doesn't always say when it's back.
+// The message on the screen stays still meanwhile. If someone presses the button during a slow try, only the newer one counts.
+let message, next, timer, turn = 0;
+function begin(quiet) {
+  next = undefined;
+  clearTimeout(timer);
+  if (!quiet) page.setAttribute('aria-busy', 'true');
+  return ++turn;
+}
+function tryAgain() {
+  if (next && !document.hidden) next({ quiet: true });
+}
+function keepTrying(work, name, ...content) {
+  next = work;
+  timer = setTimeout(tryAgain, 5000);
+  if (message === name) { page.removeAttribute('aria-busy'); return; }
+  show(...content);
+  message = name;
+}
+
 const title = text => el('h2', { tabindex: -1 }, text);
 const button = (text, click, kind = 'main') => el('button', { type: 'button', class: kind, on: { click } }, text);
 const onMyScreen = kind => offer('Put this on my phone screen', { kind, iphoneNote: 'The first time you open it, it asks for your name.' });
@@ -114,16 +136,18 @@ function finish(picks) {
   send();
 }
 
-async function send() {
+async function send({ quiet } = {}) {
+  const mine = begin(quiet);
   const { waiting } = phone.read();
-  page.setAttribute('aria-busy', 'true');
   try {
     await api.done(waiting);
+    if (mine !== turn) return;
     busy = false;
     const { date, rev, picks } = waiting;
     remember({ waiting: undefined, finished: { date, rev, first: picks.filter(tries => tries[0] === 0).length, of: picks.length } });
     if (date === today.date) thanks(); else route();
   } catch ({ code }) {
+    if (mine !== turn) return;
     const reasons = {
       changed: `${today?.pastor ?? 'Your pastor'} has chosen a new reading for today. Here it is.`,
       'wrong-day': 'It was too late to send your answers for an earlier day. Here is today’s reading.',
@@ -138,7 +162,7 @@ async function send() {
 }
 
 function notSent() {
-  show(
+  keepTrying(send, 'not sent',
     title('Your answers are saved'),
     el('p', {}, `They haven’t reached ${today?.pastor ?? 'your pastor'} yet, because this phone has no connection. They’ll be sent when you’re back online.`),
     button('Send them now', send),
@@ -161,9 +185,9 @@ function thanks() {
 }
 
 function trouble(code) {
-  stuck = true;
   const [heading, text] = explain(code);
-  show(title(heading), el('p', {}, text), button('Try again', load));
+  const content = [title(heading), el('p', {}, text), button('Try again', load)];
+  if (code === 'offline') keepTrying(load, code, ...content); else show(...content);
 }
 
 function route() {
@@ -173,23 +197,27 @@ function route() {
   else reading();
 }
 
-async function load() {
-  page.setAttribute('aria-busy', 'true');
+async function load({ quiet } = {}) {
+  const mine = begin(quiet);
   try {
     today = await api.today();
     verses = today.reading && await loadChapter(today.reading);
-  } catch ({ code }) { return trouble(code ?? 'offline'); }
-  stuck = false;
+  } catch ({ code }) {
+    if (mine === turn) trouble(code ?? 'offline');
+    return;
+  }
+  if (mine !== turn) return;
   loadedAt = Date.now();
   const { name, place } = today.reading ? parts(today.reading) : { name: 'No reading', place: '' };
   drawBoard($('board'), { note: longDay(today.date), rows: [[name, place]] });
-  if (phone.read().waiting) await send(); else route();
+  if (phone.read().waiting) await send({ quiet }); else route();
 }
 
 // Carry on, and send saved answers, as soon as there is a connection. Show the new day's reading if the page was left open.
-addEventListener('online', () => { if (stuck) load(); else if (today && phone.read().waiting) send(); });
+addEventListener('online', tryAgain);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && !busy && Date.now() - loadedAt > 10 * 60_000) load();
+  if (document.hidden) return;
+  if (next) tryAgain(); else if (!busy && Date.now() - loadedAt > 10 * 60_000) load();
 });
 canBeInstalled('/church.webmanifest');
 load();

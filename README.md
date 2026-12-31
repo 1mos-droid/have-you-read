@@ -59,7 +59,7 @@ His page shows who has read and who hasn’t yet, and which questions people fou
 ## Good to know
 
 - **Readings.** Psalm 121 on 31 December 2026, then the Gospel of Mark through January 2027, one part a day. The pastor can change any coming day, and chooses the readings after that.
-- **On the phone screen.** The app is a PWA. On Android the button installs it. On an iPhone it shows the steps, because only the Share menu can do it there, and the new icon asks for the person’s name once more. Without a connection the app still opens, and says so.
+- **On the phone screen.** The app is a PWA. On Android the button installs it. On an iPhone it shows the steps, because only the Share menu can do it there, and the new icon asks for the person’s name once more. Without a connection the app still opens and says so. Answers given then are kept on the phone, and sent when it’s back.
 - **What is kept.** Each person’s name, the day they joined, and when and how they answered. No phone numbers or email addresses.
 - **A lost private link.** Only a scrambled copy of the key is stored, so it can’t be looked up. In the database’s console run `DEL hyr:church`, then open `/start` again. The names and answers stay.
 - **Trust.** Anyone with the church’s link can write any name, and someone who reads the page’s code can find the answers. It is made for people who know each other.
