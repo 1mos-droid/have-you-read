@@ -22,7 +22,7 @@ Both videos were made with **[Showrun](https://github.com/1mos-droid/showrun)**,
 
 ### The church, on a phone
 
-**Read.** One link opens today’s passage. There is no app to install and no password.
+**Read.** One link opens today’s passage. There is no password, and nothing to download from an app store.
 
 **Say who you are.** A name is all it asks for, and only the first time.
 
@@ -30,11 +30,13 @@ Both videos were made with **[Showrun](https://github.com/1mos-droid/showrun)**,
 
 That’s all they have to do. The pastor sees it straight away.
 
+**Come back tomorrow.** One button puts the app on their phone screen, with its own icon. From then on it opens like any other app, without going through the browser.
+
 <br clear="right">
 
 ### The pastor, on a laptop
 
-His page shows who has read and who hasn’t yet, and which questions people found hard. One button writes a reminder for WhatsApp. The next readings are already chosen, and he can change any of them to another passage with his own questions.
+His page shows who has read and who hasn’t yet, and which questions people found hard. One button writes a reminder for WhatsApp. The next readings are already chosen, and he can change any of them to another passage with his own questions. His page can have an icon on his phone too.
 
 <a href="https://have-you-read.vercel.app/videos/laptop.mp4"><img src="public/videos/laptop.gif" width="100%" alt="A laptop: the pastor’s page lists who has read and who hasn’t. The pastor opens a coming day, changes it to Psalm 23 and writes a question for it."></a>
 
@@ -57,6 +59,7 @@ His page shows who has read and who hasn’t yet, and which questions people fou
 ## Good to know
 
 - **Readings.** Psalm 121 on 31 December 2026, then the Gospel of Mark through January 2027, one part a day. The pastor can change any coming day, and chooses the readings after that.
+- **On the phone screen.** The app is a PWA. On Android the button installs it. On an iPhone it shows the steps, because only the Share menu can do it there, and the new icon asks for the person’s name once more. Without a connection the app still opens, and says so.
 - **What is kept.** Each person’s name, the day they joined, and when and how they answered. No phone numbers or email addresses.
 - **A lost private link.** Only a scrambled copy of the key is stored, so it can’t be looked up. In the database’s console run `DEL hyr:church`, then open `/start` again. The names and answers stay.
 - **Trust.** Anyone with the church’s link can write any name, and someone who reads the page’s code can find the answers. It is made for people who know each other.
@@ -70,6 +73,7 @@ There is nothing to install. `npm test` needs Node 22 and `redis-server`, and `n
 | `public/js/church.js` | The rules: joining, answering, the pastor’s list, changing a reading. Runs on the server, and in the browser for the demo |
 | `public/js/plan.js` | The readings and their questions |
 | `public/js/read.js`, `pastor.js`, `start.js`, `demo.js` | One file for each page |
+| `public/js/install.js`, `public/sw.js`, `public/*.webmanifest`, `public/icons/` | The icon on the phone screen, and opening without a connection |
 | `public/bible/` | The World English Bible, one file per chapter, made by `tools/make-bible.mjs` |
 | `api/`, `lib/` | The server: five small functions and the database connection |
 | `public/videos/` | The two videos |

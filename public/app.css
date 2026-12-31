@@ -82,6 +82,11 @@ p.look { display: block; }
 .trouble { color: var(--red); font-weight: 700; }
 .trouble:empty { display: none; }
 
+/* How to put the app on the phone's own screen */
+.steps { list-style: decimal; padding-left: 2.3em; }
+.inline { display: inline-block; vertical-align: -.28em; }
+.pastor #install:empty { display: none; }
+
 /* Forms */
 form { display: grid; gap: 14px; }
 label, legend { font-weight: 700; }

@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Have You Read?",
+  "short_name": "Read today?",
+  "description": "Today’s Bible reading, and a few short questions about it.",
+  "lang": "en-GB",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#4f2c18",
+  "background_color": "#4f2c18",
+  "icons": [
+    { "src": "/icons/church-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/church-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/church-full-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

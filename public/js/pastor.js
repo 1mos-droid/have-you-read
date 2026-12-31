@@ -1,17 +1,17 @@
 // The pastor's private page: who has read, who hasn't, how the questions went, and what comes next.
 import { api, demo } from './api.js';
 import { books } from './books.js';
+import { canBeInstalled, iphone, offer } from './install.js';
 import { plan } from './plan.js';
 import { $, clock, copy, demoBar, drawBoard, el, explain, label, loadChapter, longDay, parts, passage, shortDay, store, tick, whatsapp } from './ui.js';
 
-// The key is the end of the private link. It is remembered so the page also opens from /pastor on the same phone.
+// The key is the end of the private link. Once it has worked it is remembered, so the page also opens from /pastor on the same phone.
 const saved = store('have-you-read-pastor');
-const key = location.hash.slice(1) || saved.read().key;
-if (!demo && location.hash.length > 1) saved.write({ key });
+let key = location.hash.slice(1) || saved.read().key;
 
 const churchLink = `${location.origin}/${demo ? '?demo' : ''}`;
-const privateLink = `${location.origin}/pastor#${key}`;
-let board, day, touched = Date.now();
+const privateLink = () => `${location.origin}/pastor#${key}`;
+let board, day, shown, touched = Date.now();
 
 const button = (text, click, kind = 'plain') => el('button', { type: 'button', class: kind, on: { click } }, text);
 const count = (number, one, many) => `${number} ${number === 1 ? one : many}`;
@@ -232,21 +232,43 @@ function edit(date, current) {
 
 async function go(date) { day = date; touched = Date.now(); await refresh(); scrollTo(0, 0); }
 
+// For an icon on the phone screen that has lost the key: links open in the browser, so the link is pasted here instead.
+function pasteLink() {
+  const input = el('input', { id: 'link', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', required: true });
+  const trouble = el('p', { class: 'trouble', role: 'alert' });
+  const submit = async event => {
+    event.preventDefault();
+    const [pasted] = input.value.match(/[0-9a-f]{48}/) ?? [];
+    if (!pasted) { trouble.textContent = 'That isn’t your private link. Copy the whole message it came in, then paste it here.'; return; }
+    try { await api.board(pasted); } catch ({ code }) {
+      trouble.textContent = code === 'wrong-key' ? 'That link doesn’t work any more. Ask for a new one.' : explain(code).join('. ');
+      return;
+    }
+    key = pasted;
+    history.replaceState(null, '', `#${key}`);
+    refresh();
+  };
+  return el('form', { on: { submit } }, el('label', { for: 'link' }, 'Or paste your private link here'), input, trouble, el('button', { class: 'main' }, 'Open my page'));
+}
+
 async function refresh() {
   try {
-    const answer = await api.board(key, { date: day });
-    board = answer;
+    board = await api.board(key, { date: day });
+    if (!demo) saved.write({ key });
     $('trouble').hidden = true;
     $('page').hidden = false;
     draw();
   } catch ({ code }) {
     if (board && ['offline', 'broken'].includes(code)) { $('late').hidden = false; return; }
+    if (shown === code) return; // the page looks again by itself, and must not wipe a link that is being pasted
+    shown = code;
     const [heading, text] = explain(code);
     $('page').hidden = true;
     $('trouble').hidden = false;
-    $('trouble').replaceChildren(el('h2', {}, heading), el('p', {}, text), button('Try again', refresh, 'main'));
+    $('trouble').replaceChildren(el('h2', {}, heading), el('p', {}, text), code === 'wrong-key' ? pasteLink() : button('Try again', refresh, 'main'));
     return;
   }
+  shown = undefined;
   $('late').hidden = true;
 }
 
@@ -263,6 +285,10 @@ for (const event of ['pointerdown', 'keydown', 'scroll']) addEventListener(event
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { touched = Date.now(); if (!$('editor').open) refresh(); } });
 if (demo) { addEventListener('storage', refresh); demoBar('See the church’s page', '/?demo'); }
 
-$('copy-private').addEventListener('click', event => copy(privateLink, event.currentTarget));
+$('copy-private').addEventListener('click', event => copy(privateLink(), event.currentTarget));
 $('copy-church').addEventListener('click', event => copy(churchLink, event.currentTarget));
+// An iPhone's icon opens the address the page has now, so the address must hold the key. A manifest would replace it with one that doesn't.
+if (iphone && !demo && key) history.replaceState(null, '', `#${key}`);
+canBeInstalled(!iphone && '/pastor.webmanifest');
+$('install').replaceChildren(...[offer('Put this page on my phone screen')].filter(Boolean));
 watch();

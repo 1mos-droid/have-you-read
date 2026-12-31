@@ -1,12 +1,13 @@
 // The church's page: read today's passage, answer a few questions, and the pastor knows.
 import { api, demo } from './api.js';
+import { canBeInstalled, isApp, offer } from './install.js';
 import { $, bigTick, demoBar, drawBoard, el, explain, inNkjv, label, loadChapter, longDay, minutes, parts, passage, store, tick, verse } from './ui.js';
 
 // On this phone: who is reading { id, name }, what they last finished, and any answers still waiting to be sent.
 const phone = store(demo ? 'have-you-read-demo-phone' : 'have-you-read-phone');
 const remember = changes => phone.write({ ...phone.read(), ...changes });
 const page = $('page');
-let today, verses, loadedAt, news, busy = false;
+let today, verses, loadedAt, news, busy = false, stuck = false;
 
 function show(...content) {
   const first = page.hasAttribute('aria-busy');
@@ -18,6 +19,7 @@ function show(...content) {
 }
 const title = text => el('h2', { tabindex: -1 }, text);
 const button = (text, click, kind = 'main') => el('button', { type: 'button', class: kind, on: { click } }, text);
+const onMyScreen = kind => offer('Put this on my phone screen', { kind, iphoneNote: 'The first time you open it, it asks for your name.' });
 const all = (count, word) => (count === 1 ? `the ${word}` : `all ${count} ${word}s`);
 
 function reading() {
@@ -31,6 +33,7 @@ function reading() {
     passage(verses, today.reading),
     el('p', { class: 'soft small' }, 'World English Bible.', text.includes('Yahweh') && ' “Yahweh” is God’s name. Many Bibles write it as “the LORD”.'),
     button('I’ve read it', () => (phone.read().id ? question(0, []) : whoAreYou())),
+    onMyScreen(),
   );
   news = undefined;
 }
@@ -149,7 +152,8 @@ function thanks() {
     title(`Well done, ${name}`),
     el('p', {}, `${pastor} can see that you’ve read ${label(now)} today. `,
       first === of ? `You got ${all(of, 'question')} right first time.` : first ? `You got ${first} of the ${of} questions right first time.` : `You found the right answer to ${all(of, 'question')}.`),
-    next && el('p', {}, 'Tomorrow is ', el('b', {}, label(next)), '. Open the same link to read it.'),
+    next && el('p', {}, 'Tomorrow is ', el('b', {}, label(next)), isApp ? '. Open this app again to read it.' : '. Open the same link to read it.'),
+    onMyScreen('plain'),
     demo && top === self && el('a', { class: 'main', href: '/pastor?demo' }, 'Now see the pastor’s page'),
     button(`Read ${label(now)} again`, reading, 'link'),
     button('Someone else is using this phone', () => { remember({ id: undefined, name: undefined, finished: undefined }); reading(); }, 'link'),
@@ -157,6 +161,7 @@ function thanks() {
 }
 
 function trouble(code) {
+  stuck = true;
   const [heading, text] = explain(code);
   show(title(heading), el('p', {}, text), button('Try again', load));
 }
@@ -174,16 +179,18 @@ async function load() {
     today = await api.today();
     verses = today.reading && await loadChapter(today.reading);
   } catch ({ code }) { return trouble(code ?? 'offline'); }
+  stuck = false;
   loadedAt = Date.now();
   const { name, place } = today.reading ? parts(today.reading) : { name: 'No reading', place: '' };
   drawBoard($('board'), { note: longDay(today.date), rows: [[name, place]] });
   if (phone.read().waiting) await send(); else route();
 }
 
-// Send saved answers as soon as there is a connection, and show the new day's reading if the page was left open.
-addEventListener('online', () => { if (today && phone.read().waiting) send(); });
+// Carry on, and send saved answers, as soon as there is a connection. Show the new day's reading if the page was left open.
+addEventListener('online', () => { if (stuck) load(); else if (today && phone.read().waiting) send(); });
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && !busy && Date.now() - loadedAt > 10 * 60_000) load();
 });
+canBeInstalled('/church.webmanifest');
 load();
 if (demo) demoBar('See the pastor’s page', '/pastor?demo');

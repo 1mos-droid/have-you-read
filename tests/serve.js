@@ -6,7 +6,7 @@ import { startRedis } from './redis-rest.js';
 
 const root = new URL('../', import.meta.url);
 const { headers } = JSON.parse(readFileSync(new URL('vercel.json', root)));
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 
 export async function serve(port = 0, { database = true } = {}) {
   const db = database && await startRedis();

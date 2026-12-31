@@ -26,6 +26,7 @@ const shape = (size, path, width) => {
   return svg;
 };
 export const tick = (size = 26) => shape(size, 'M4.5 12.8 9.6 18 19.5 6.6', 3.4);
+export const shareIcon = () => { const svg = shape(24, 'M12 15V3M8 6.6l4-4 4 4M8.5 10H5v11h14V10h-3.5', 2); svg.classList.add('inline'); return svg; };
 export const bigTick = () => { const svg = shape(74, 'M12 1.6a10.4 10.4 0 1 0 0 20.8 10.4 10.4 0 0 0 0-20.8M7.2 12.6l3.4 3.4 6.4-7.4', 2); svg.classList.add('tick'); return svg; };
 
 // Bible places
