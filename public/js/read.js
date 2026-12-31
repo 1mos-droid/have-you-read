@@ -1,6 +1,6 @@
 // The church's page: read today's passage, answer a few questions, and the pastor knows.
 import { api, demo } from './api.js';
-import { canBeInstalled, isApp, offer } from './install.js';
+import { canBeInstalled, installButton, isApp, mayAsk } from './install.js';
 import { $, bigTick, demoBar, drawBoard, el, explain, inNkjv, label, loadChapter, longDay, minutes, parts, passage, store, tick, verse } from './ui.js';
 
 // On this phone: who is reading { id, name }, what they last finished, and any answers still waiting to be sent.
@@ -12,6 +12,7 @@ let today, verses, loadedAt, news, busy = false;
 function show(...content) {
   const first = page.hasAttribute('aria-busy');
   message = undefined;
+  mayAsk();
   page.replaceChildren(...content.filter(Boolean));
   page.removeAttribute('aria-busy');
   if (first) return;
@@ -41,7 +42,6 @@ function keepTrying(work, name, ...content) {
 
 const title = text => el('h2', { tabindex: -1 }, text);
 const button = (text, click, kind = 'main') => el('button', { type: 'button', class: kind, on: { click } }, text);
-const onMyScreen = kind => offer('Put this on my phone screen', { kind, iphoneNote: 'The first time you open it, it asks for your name.' });
 const all = (count, word) => (count === 1 ? `the ${word}` : `all ${count} ${word}s`);
 
 function reading() {
@@ -55,9 +55,9 @@ function reading() {
     passage(verses, today.reading),
     el('p', { class: 'soft small' }, 'World English Bible.', text.includes('Yahweh') && ' “Yahweh” is God’s name. Many Bibles write it as “the LORD”.'),
     button('I’ve read it', () => (phone.read().id ? question(0, []) : whoAreYou())),
-    onMyScreen(),
   );
   news = undefined;
+  mayAsk('reading');
 }
 
 function whoAreYou(hint) {
@@ -177,11 +177,12 @@ function thanks() {
     el('p', {}, `${pastor} can see that you’ve read ${label(now)} today. `,
       first === of ? `You got ${all(of, 'question')} right first time.` : first ? `You got ${first} of the ${of} questions right first time.` : `You found the right answer to ${all(of, 'question')}.`),
     next && el('p', {}, 'Tomorrow is ', el('b', {}, label(next)), isApp ? '. Open this app again to read it.' : '. Open the same link to read it.'),
-    onMyScreen('plain'),
+    installButton(),
     demo && top === self && el('a', { class: 'main', href: '/pastor?demo' }, 'Now see the pastor’s page'),
     button(`Read ${label(now)} again`, reading, 'link'),
     button('Someone else is using this phone', () => { remember({ id: undefined, name: undefined, finished: undefined }); reading(); }, 'link'),
   );
+  mayAsk('finished');
 }
 
 function trouble(code) {
@@ -219,6 +220,6 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
   if (next) tryAgain(); else if (!busy && Date.now() - loadedAt > 10 * 60_000) load();
 });
-canBeInstalled('/church.webmanifest');
+canBeInstalled('church', { note: 'The first time, it asks for your name.' });
 load();
 if (demo) demoBar('See the pastor’s page', '/pastor?demo');

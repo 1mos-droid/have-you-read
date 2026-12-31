@@ -1,7 +1,7 @@
 // The pastor's private page: who has read, who hasn't, how the questions went, and what comes next.
 import { api, demo } from './api.js';
 import { books } from './books.js';
-import { canBeInstalled, iphone, offer } from './install.js';
+import { canBeInstalled, installButton, iphone, mayAsk } from './install.js';
 import { plan } from './plan.js';
 import { $, clock, copy, demoBar, drawBoard, el, explain, label, loadChapter, longDay, parts, passage, shortDay, store, tick, whatsapp } from './ui.js';
 
@@ -258,12 +258,14 @@ async function refresh() {
     $('trouble').hidden = true;
     $('page').hidden = false;
     draw();
+    mayAsk('finished');
   } catch ({ code }) {
     if (board && ['offline', 'broken'].includes(code)) { $('late').hidden = false; return; }
     if (shown === code) return; // the page looks again by itself, and must not wipe a link that is being pasted
     shown = code;
     const [heading, text] = explain(code);
     $('page').hidden = true;
+    mayAsk();
     $('trouble').hidden = false;
     $('trouble').replaceChildren(el('h2', {}, heading), el('p', {}, text), code === 'wrong-key' ? pasteLink() : button('Try again', refresh, 'main'));
     return;
@@ -289,6 +291,6 @@ $('copy-private').addEventListener('click', event => copy(privateLink(), event.c
 $('copy-church').addEventListener('click', event => copy(churchLink, event.currentTarget));
 // An iPhone's icon opens the address the page has now, so the address must hold the key. A manifest would replace it with one that doesn't.
 if (iphone && !demo && key) history.replaceState(null, '', `#${key}`);
-canBeInstalled(!iphone && '/pastor.webmanifest');
-$('install').replaceChildren(...[offer('Put this page on my phone screen')].filter(Boolean));
+canBeInstalled('pastor', { manifest: !iphone });
+$('send').after(installButton());
 watch();

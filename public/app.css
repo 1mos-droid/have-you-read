@@ -82,10 +82,24 @@ p.look { display: block; }
 .trouble { color: var(--red); font-weight: 700; }
 .trouble:empty { display: none; }
 
-/* How to put the app on the phone's own screen */
-.steps { list-style: decimal; padding-left: 2.3em; }
+/* "Install the app", at the bottom of the screen. It has its own space there, so it never hides the end of the page. */
+.asking { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.asking > * { flex: none; }
+.ask { position: sticky; bottom: 0; z-index: 1; display: grid; gap: 14px; margin-top: auto; padding: 16px 16px calc(env(safe-area-inset-bottom) + 16px); border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; background: var(--paper); box-shadow: 0 -6px 24px #0003; }
+.ask > * { width: min(100%, 640px); margin-inline: auto; }
+.ask .what { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; }
+.ask img { display: block; border-radius: 12px; }
+.ask h2 { font-size: 1.3rem; }
+.ask p { line-height: 1.35; }
+.ask .main { flex: 1; min-height: 52px; }
+.ask .plain { min-height: 52px; }
+.steps { display: grid; gap: 6px; padding-left: 1.5em; list-style: decimal; }
 .inline { display: inline-block; vertical-align: -.28em; }
-.pastor #install:empty { display: none; }
+@media (min-width: 900px) { .ask { align-self: end; width: 420px; bottom: 24px; margin: auto 24px 24px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ask { animation: rise .35s cubic-bezier(.2, .8, .3, 1); }
+  @keyframes rise { from { transform: translateY(100%); } }
+}
 
 /* Forms */
 form { display: grid; gap: 14px; }
@@ -145,7 +159,7 @@ fieldset label { display: grid; gap: 4px; font-weight: 400; }
 @media (min-width: 900px) {
   .pastor .board > * { width: min(100% - 64px, 1040px); }
   .pastor main { width: min(100% - 64px, 1040px); grid-template-columns: 1fr 1fr; gap: 38px 64px; align-items: start; }
-  .pastor main > .wide { grid-column: 1 / -1; }
+  .pastor main > .wide, .pastor main > .install { grid-column: 1 / -1; }
   .pastor .column { display: grid; gap: 38px; }
   .pastor .send { max-width: 460px; }
 }

@@ -30,13 +30,13 @@ Both videos were made with **[Showrun](https://github.com/1mos-droid/showrun)**,
 
 That’s all they have to do. The pastor sees it straight away.
 
-**Come back tomorrow.** One button puts the app on their phone screen, with its own icon. From then on it opens like any other app, without going through the browser.
+**Come back tomorrow.** The app asks to be put on their phone screen, and one tap does it. From then on it opens from its own icon like any other app, without going through the browser.
 
 <br clear="right">
 
 ### The pastor, on a laptop
 
-His page shows who has read and who hasn’t yet, and which questions people found hard. One button writes a reminder for WhatsApp. The next readings are already chosen, and he can change any of them to another passage with his own questions. His page can have an icon on his phone too.
+His page shows who has read and who hasn’t yet, and which questions people found hard. One button writes a reminder for WhatsApp. The next readings are already chosen, and he can change any of them to another passage with his own questions. His page asks for its own icon on his phone too.
 
 <a href="https://have-you-read.vercel.app/videos/laptop.mp4"><img src="public/videos/laptop.gif" width="100%" alt="A laptop: the pastor’s page lists who has read and who hasn’t. The pastor opens a coming day, changes it to Psalm 23 and writes a question for it."></a>
 
@@ -59,7 +59,7 @@ His page shows who has read and who hasn’t yet, and which questions people fou
 ## Good to know
 
 - **Readings.** Psalm 121 on 31 December 2026, then the Gospel of Mark through January 2027, one part a day. The pastor can change any coming day, and chooses the readings after that.
-- **On the phone screen.** The app is a PWA. On Android the button installs it. On an iPhone it shows the steps, because only the Share menu can do it there, and the new icon asks for the person’s name once more. Without a connection the app still opens and says so. Answers given then are kept on the phone, and sent when it’s back.
+- **On the phone screen.** The app is a PWA, and it asks to be installed by itself. On Android, one tap on “Install” opens the phone’s own question. Apple lets no page do that, so an iPhone shows the steps once the person has finished, and the new icon asks for their name once more. “Not now” is kept for a week. Without a connection the app still opens and says so. Answers given then are kept on the phone, and sent when it’s back.
 - **What is kept.** Each person’s name, the day they joined, and when and how they answered. No phone numbers or email addresses.
 - **A lost private link.** Only a scrambled copy of the key is stored, so it can’t be looked up. In the database’s console run `DEL hyr:church`, then open `/start` again. The names and answers stay.
 - **Trust.** Anyone with the church’s link can write any name, and someone who reads the page’s code can find the answers. It is made for people who know each other.
