@@ -4,7 +4,7 @@ Entry for Challenge 3, *Built for One*, Claude Builders Club.
 
 A pastor asks his church to read the Bible every day, and wants to know who really has. He sends one link to the church's WhatsApp group. Each person reads the day's passage and answers three short questions about it. His private page shows who has read, who hasn't yet, and which questions people found hard.
 
-To try both sides without joining a real church, open `/demo`.
+To try both sides without joining a real church, open the [demo](https://have-you-read.vercel.app/demo).
 
 | Page | Who it's for |
 |---|---|
@@ -15,7 +15,7 @@ To try both sides without joining a real church, open `/demo`.
 
 ## Put it online
 1. In Vercel, import this repository as a new project and deploy it. The settings are already in `vercel.json`.
-2. In the project's **Storage** tab, add **Upstash Redis** (the free plan is enough) and connect it.
+2. In the project's **Storage** tab, add **Upstash** for Redis (the free plan is enough) and connect it. The one called just "Redis" won't work, because the app talks to its database over HTTPS.
 3. Redeploy, so the app can see the database.
 4. Open `/start`, write what the church calls its pastor, and send the pastor the private link.
 
