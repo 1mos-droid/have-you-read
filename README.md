@@ -6,13 +6,13 @@
 
 **The church reads one passage a day. The pastor sees who really has.**
 
-[Try the demo](https://have-you-read.vercel.app/demo) &nbsp;·&nbsp; [Phone video](docs/phone.mp4) &nbsp;·&nbsp; [Laptop video](docs/laptop.mp4) &nbsp;·&nbsp; [Put it online](#put-it-online)
+[Try the demo](https://have-you-read.vercel.app/demo) &nbsp;·&nbsp; [Phone video](https://have-you-read.vercel.app/videos/phone.mp4) &nbsp;·&nbsp; [Laptop video](https://have-you-read.vercel.app/videos/laptop.mp4) &nbsp;·&nbsp; [Put it online](#put-it-online)
 
 </div>
 
 <br>
 
-<a href="docs/phone.mp4"><img src="docs/phone.gif" width="340" align="right" alt="A phone: someone reads Psalm 121, writes a name and answers three questions. The first answer is wrong, so the page shows the verse. Then the name appears on the pastor’s page."></a>
+<a href="https://have-you-read.vercel.app/videos/phone.mp4"><img src="public/videos/phone.gif" width="340" align="right" alt="A phone: someone reads Psalm 121, writes a name and answers three questions. The first answer is wrong, so the page shows the verse. Then the name appears on the pastor’s page."></a>
 
 A pastor asks his church to read the Bible every day, and wants to know who really has. This was made for him. He sends one link to the church’s WhatsApp group. Each person reads the day’s passage and answers three short questions about it, and his private page fills up with names.
 
@@ -36,7 +36,7 @@ That’s all they have to do. The pastor sees it straight away.
 
 His page shows who has read and who hasn’t yet, and which questions people found hard. One button writes a reminder for WhatsApp. The next readings are already chosen, and he can change any of them to another passage with his own questions.
 
-<a href="docs/laptop.mp4"><img src="docs/laptop.gif" width="100%" alt="A laptop: the pastor’s page lists who has read and who hasn’t. The pastor opens a coming day, changes it to Psalm 23 and writes a question for it."></a>
+<a href="https://have-you-read.vercel.app/videos/laptop.mp4"><img src="public/videos/laptop.gif" width="100%" alt="A laptop: the pastor’s page lists who has read and who hasn’t. The pastor opens a coming day, changes it to Psalm 23 and writes a question for it."></a>
 
 ## The pages
 
@@ -72,7 +72,7 @@ There is nothing to install. `npm test` needs Node 22 and `redis-server`, and `n
 | `public/js/read.js`, `pastor.js`, `start.js`, `demo.js` | One file for each page |
 | `public/bible/` | The World English Bible, one file per chapter, made by `tools/make-bible.mjs` |
 | `api/`, `lib/` | The server: five small functions and the database connection |
-| `docs/` | The two videos |
+| `public/videos/` | The two videos |
 
 ## Words and pictures
 
