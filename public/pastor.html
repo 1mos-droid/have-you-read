@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Who has read? · Have You Read?</title>
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#4f2c18">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="preload" href="/fonts/besley-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/js/pastor.js"></script>
+</head>
+<body class="pastor">
+  <header class="board" id="board">
+    <div class="top"><h1>Have You Read?</h1><p class="date"></p></div>
+    <div class="rows"></div>
+    <div class="foot"></div>
+  </header>
+  <main id="trouble" hidden></main>
+  <main id="page" hidden>
+    <p class="look wide" id="late" role="status" hidden>No connection just now. This list may be out of date.</p>
+    <p class="unseen" id="news" role="status"></p>
+    <section class="wide" id="send"></section>
+    <div class="column">
+      <section id="read"></section>
+      <section id="notYet"></section>
+      <section id="names"></section>
+    </div>
+    <div class="column">
+      <section id="questions"></section>
+      <section id="coming"></section>
+    </div>
+    <section class="wide private">
+      <h2>Keep this page private</h2>
+      <p>Anyone who has its link can see these names. The link for the church is a different one.</p>
+      <div class="row">
+        <button type="button" class="plain" id="copy-private">Copy my private link</button>
+        <button type="button" class="plain" id="copy-church">Copy the church’s link</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="editor"></dialog>
+</body>
+</html>

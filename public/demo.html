@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Try it · Have You Read?</title>
+  <meta name="description" content="Built for one pastor, who wants to know that his church is reading the Bible every day. Try both sides.">
+  <meta property="og:title" content="Have You Read?">
+  <meta property="og:description" content="Built for one pastor, who wants to know that his church is reading the Bible every day. Try both sides.">
+  <meta property="og:image" content="/card.jpg">
+  <meta name="theme-color" content="#4f2c18">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="preload" href="/fonts/besley-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/js/demo.js"></script>
+</head>
+<body class="demo">
+  <main>
+    <div class="intro">
+      <h1>Have You Read?</h1>
+      <p>Built for one pastor. He asks his church to read a passage every day, and wants to know who really has.</p>
+      <p>Be someone in the church first: read the passage and answer the questions. Then look at the pastor’s page, where your name is now on his list.</p>
+      <p class="soft small">This is the working app with made-up names, kept only in your browser. The pastor’s real list is private.</p>
+    </div>
+    <div class="sides">
+      <a class="main alone" href="/?demo">Be someone in the church</a>
+      <a class="plain alone" href="/pastor?demo">See the pastor’s page</a>
+      <figure><figcaption>Someone in the church</figcaption><iframe title="What someone in the church sees" data-src="/?demo"></iframe></figure>
+      <figure><figcaption>Their pastor</figcaption><iframe title="What the pastor sees" data-src="/pastor?demo"></iframe></figure>
+    </div>
+    <button type="button" class="link" id="again">Start the demo again</button>
+  </main>
+</body>
+</html>
